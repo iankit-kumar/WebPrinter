@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrintMeNow Premium Printer Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">PM</span>
+      <span>PrintMeNow</span>
+    </a>
+
+    <button class="menu-btn" id="menuBtn">Menu</button>
+
+    <nav class="nav" id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="Contact.html">Contact</a>
+      <a href="#wizard" class="nav-cta">Get Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Premium printer support</p>
+        <h1>Fix printer setup, offline errors, Wi-Fi issues, and driver problems.</h1>
+        <p class="hero-text">
+          A clean support experience for HP, Canon, Epson, Brother, and other printer users.
+          Start with the free diagnosis wizard and collect the customer enquiry.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#wizard">Start Diagnosis</a>
+          <a class="btn secondary" href="Contact.html">Contact Support</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="status-line">
+          <span class="pulse"></span>
+          <span>Live support flow</span>
+        </div>
+        <div class="printer-box">
+          <div class="printer-top"></div>
+          <div class="printer-body"></div>
+          <div class="printer-paper"></div>
+        </div>
+        <div class="mini-stats">
+          <div>
+            <strong>24/7</strong>
+            <span>Enquiry intake</span>
+          </div>
+          <div>
+            <strong>10+</strong>
+            <span>Common issues</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-bar">
+      <span>Free diagnosis</span>
+      <span>No hidden charges</span>
+      <span>Fast callback request</span>
+      <span>Independent support</span>
+    </section>
+
+    <section class="wizard-section" id="wizard">
+      <div class="section-heading">
+        <p class="eyebrow">Support wizard</p>
+        <h2>Choose the problem and get a simple next step.</h2>
+      </div>
+
+      <div class="wizard">
+        <div class="progress">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="wizard-step active" data-step="1">
+          <h3>Select printer brand</h3>
+          <div class="option-grid">
+            <button class="option-card" data-field="brand" data-value="HP">HP</button>
+            <button class="option-card" data-field="brand" data-value="Canon">Canon</button>
+            <button class="option-card" data-field="brand" data-value="Epson">Epson</button>
+            <button class="option-card" data-field="brand" data-value="Brother">Brother</button>
+            <button class="option-card" data-field="brand" data-value="Other">Other</button>
+          </div>
+          <div class="wizard-actions">
+            <button class="btn primary" id="nextStep1" disabled>Next</button>
+          </div>
+        </div>
+
+        <div class="wizard-step" data-step="2">
+          <h3>Type the model number of your printer.</h3>
+          <label class="model-inline">
+            Printer model number
+            <input type="text" id="modelNumber" required placeholder="Example: 123456 or HP DeskJet 3755">
+          </label>
+
+          <h3 class="step-subheading">Select the problem you're facing.</h3>
+          <div class="option-grid">
+            <button class="option-card" data-field="issue" data-value="Set-up a new printer">Set-up a new printer</button>
+            <button class="option-card" data-field="issue" data-value="Can't Connect">Can't Connect</button>
+            <button class="option-card" data-field="issue" data-value="Printer Won't Print">Printer Won't Print</button>
+            <button class="option-card" data-field="issue" data-value="Printer Offline">Printer Offline</button>
+            <button class="option-card" data-field="issue" data-value="Printer Print blank paper">Printer Print blank paper</button>
+            <button class="option-card" data-field="issue" data-value="Paper Jam">Paper Jam</button>
+            <button class="option-card" data-field="issue" data-value="Error code or Error message">Error code or Error message</button>
+            <button class="option-card" data-field="issue" data-value="Scanner issue">Scanner issue</button>
+            <button class="option-card" data-field="issue" data-value="Printing Too Slowly">Printing Too Slowly</button>
+            <button class="option-card" data-field="issue" data-value="Poor Print Quality">Poor Print Quality</button>
+            <button class="option-card" data-field="issue" data-value="Making Strange Noises">Making Strange Noises</button>
+            <button class="option-card" data-field="issue" data-value="Wireless Printer Keeps Disconnecting">Wireless Printer Keeps Disconnecting</button>
+          </div>
+          <div class="wizard-actions">
+            <button class="btn ghost" data-back="1">Back</button>
+            <button class="btn primary" id="nextStep2" disabled>Next</button>
+          </div>
+          <p class="wizard-error" id="step2Error"></p>
+        </div>
+
+        <div class="wizard-step" data-step="3">
+          <div class="diagnosis-grid">
+            <div>
+              <h3>Which device is connected with the printer?</h3>
+              <div class="option-grid compact">
+                <button class="option-card" data-field="device" data-value="Windows computer">Windows computer</button>
+                <button class="option-card" data-field="device" data-value="Mac computer">Mac computer</button>
+                <button class="option-card" data-field="device" data-value="Chromebook">Chromebook</button>
+                <button class="option-card" data-field="device" data-value="Android phone">Android phone</button>
+                <button class="option-card" data-field="device" data-value="iPhone/iPad">iPhone/iPad</button>
+              </div>
+            </div>
+
+            <div class="question-panel">
+              <h3>Please answer the following questions.</h3>
+
+              <div class="question-block">
+                <p>Have you recently changed your ink cartridge?</p>
+                <div class="choice-row">
+                  <button class="choice-btn" data-field="inkChanged" data-value="Yes">Yes</button>
+                  <button class="choice-btn" data-field="inkChanged" data-value="No">No</button>
+                </div>
+              </div>
+
+              <div class="question-block">
+                <p>Have you recently changed your Internet service?</p>
+                <div class="choice-row">
+                  <button class="choice-btn" data-field="internetChanged" data-value="Yes">Yes</button>
+                  <button class="choice-btn" data-field="internetChanged" data-value="No">No</button>
+                </div>
+              </div>
+
+              <label class="check-line">
+                <input type="checkbox" id="sendInstructions" checked>
+                <span>Receive troubleshooting instructions on email.</span>
+              </label>
+
+              <label class="check-line">
+                <input type="checkbox" id="requestCallback" checked>
+                <span>Receive a call from an expert to help troubleshoot.</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="wizard-actions">
+            <button class="btn ghost" data-back="2">Back</button>
+            <button class="btn primary" id="nextStep3" disabled>Next</button>
+          </div>
+          <p class="wizard-error" id="step3Error"></p>
+        </div>
+
+        <div class="wizard-step" data-step="4">
+          <h3>Enter enquiry details</h3>
+          <form class="form" id="wizardForm">
+            <label>
+              Full name
+              <input type="text" id="name" required placeholder="Enter your name">
+            </label>
+            <label>
+              Email
+              <input type="email" id="email" required placeholder="Enter your email">
+            </label>
+            <label>
+              Phone
+              <input type="tel" id="phone" required placeholder="Enter your phone number">
+            </label>
+            <label class="full">
+              Message
+              <textarea id="message" rows="4" placeholder="Describe your issue"></textarea>
+            </label>
+          <div class="wizard-actions full">
+              <button class="btn ghost" type="button" data-back="3">Back</button>
+              <button class="btn primary" type="submit">Review Details</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="wizard-step" data-step="5">
+          <div class="review-box">
+            <p class="eyebrow">Confirm enquiry</p>
+            <h3>Review customer details before submit.</h3>
+            <p class="review-note">
+              This is the exact information that can later be sent to Gmail, EmailJS,
+              Firebase, or Joomla CRM as a lead.
+            </p>
+
+            <div class="review-grid" id="reviewGrid"></div>
+
+            <div class="wizard-actions">
+              <button class="btn ghost" data-back="4">Back</button>
+              <button class="btn primary" id="submitLeadBtn">Submit Enquiry</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="wizard-step" data-step="6">
+          <div class="solution-box">
+            <p class="eyebrow">Enquiry submitted</p>
+            <h3 id="solutionTitle">Troubleshooting steps</h3>
+            <p id="solutionSummary"></p>
+            <ol id="solutionSteps"></ol>
+            <div class="wizard-actions">
+              <button class="btn ghost" id="restartWizard">Start Over</button>
+              <a class="btn primary" href="Contact.html">Ask Expert</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="section-heading">
+        <p class="eyebrow">Why choose us</p>
+        <h2>The Smart Way to FixPrinter Problems.</h2>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Fast Resolution </h3>
+          <p> Most issue resolutions are completed within 10 minutes.</p>
+        </article>
+        <article class="card">
+          <h3>Certified Experts</h3>
+          <p>Our technicians are trained across all major printer brands and operating systems.</p>
+        </article>
+        <article class="card">
+          <h3>Free First Step</h3>
+          <p>Basic troubleshooting is completely free. Only pay if you need advanced expert help.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="reviews-section" id="reviews">
+      <div class="reviews-inner">
+        <p class="eyebrow">Customer reviews</p>
+        <h2>What Our Customers Say</h2>
+
+        <div class="reviews-grid" id="reviewsGrid">
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Fixed my HP printer offline issue in literally 5 minutes. The step-by-step guide was so clear!"</p>
+            <strong>— Sarah M., Texas</strong>
+          </article>
+
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Called their expert line when DIY didn't work. Had my Canon printing again before I finished my coffee."</p>
+            <strong>— James T., London</strong>
+          </article>
+
+          <article class="review-card">
+            <div class="stars">★★★★☆</div>
+            <p>"Great free troubleshooting tool. Solved my Epson paper jam without needing to call anyone."</p>
+            <strong>— Priya K., Sydney</strong>
+          </article>
+        </div>
+
+        <form class="review-form" id="reviewForm">
+          <h3>Share Your Experience</h3>
+          <input type="text" id="reviewName" placeholder="Your name" required>
+          <textarea id="reviewText" rows="4" placeholder="Write your review..." required></textarea>
+          <button class="btn primary" type="submit">Submit Review</button>
+          <p class="review-status" id="reviewStatus"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="logo footer-logo" href="index.html">
+          <span class="logo-mark">PM</span>
+          <span>Print<span>MeNow</span></span>
+        </a>
+        <p>Independent printer support for USA, UK & Australia. Not affiliated with any manufacturer.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="about.html">About Us</a>
+        <a href="Contact.html">Contact</a>
+        <a href="index.html#wizard">Expert Support</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Refund Policy</a>
+        <a href="#">Disclaimer</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get Help Now</h4>
+        <p>Available 24/7</p>
+        <a class="btn primary footer-btn" href="Contact.html">Contact Support</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 PrintMeNow. Independent support provider. Not affiliated with HP, Canon, Epson, or Brother.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+  emailjs.init("dZdAF7tC-v_UsPeDO");
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact PrintMeNow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">PM</span>
+      <span>PrintMeNow</span>
+    </a>
+    <button class="menu-btn" id="menuBtn">Menu</button>
+    <nav class="nav" id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="Contact.html">Contact</a>
+      <a href="index.html#wizard" class="nav-cta">Get Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow">Contact</p>
+      <h1>Submit a printer support enquiry.</h1>
+      <p>This form is frontend-only right now. It will show the enquiry in the browser console. Next we can connect EmailJS or Joomla CRM.</p>
+    </section>
+
+    <section class="contact-layout">
+      <form class="form contact-form" id="contactForm">
+        <label>
+          Full name
+          <input type="text" id="contactName" required placeholder="Enter your name">
+        </label>
+        <label>
+          Email
+          <input type="email" id="contactEmail" required placeholder="Enter your email">
+        </label>
+        <label>
+          Phone
+          <input type="tel" id="contactPhone" required placeholder="Enter your phone">
+        </label>
+        <label>
+          Subject
+          <input type="text" id="contactSubject" placeholder="Example: HP printer offline">
+        </label>
+        <label class="full">
+          Message
+          <textarea id="contactMessage" rows="5" required placeholder="Describe your printer issue"></textarea>
+        </label>
+        <button class="btn primary full" type="submit">Submit Enquiry</button>
+        <p class="form-message full" id="contactStatus"></p>
+      </form>
+
+      <aside class="contact-card">
+        <h2>What happens next?</h2>
+        <p>In the next lesson we can connect this form to email using EmailJS, without your own server.</p>
+        <ul>
+          <li>Frontend data collection</li>
+          <li>Email notification setup</li>
+          <li>Future Joomla CRM integration</li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>PrintMeNow is an independent printer support demo. Not affiliated with any printer brand.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
