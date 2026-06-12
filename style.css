@@ -129,6 +129,10 @@ a {
   text-transform: uppercase;
 }
 
+.eyebrow.disclaimer {
+  color: red;
+}
+
 .hero h1,
 .page-hero h1,
 .section-heading h2 {
@@ -755,55 +759,133 @@ textarea:focus {
 }
 
 .footer {
-  padding: 48px 8% 28px;
+  padding: 60px 8% 40px;
   color: #90a8cf;
-  background: #050914;
+  background: #0f1929;
 }
 
 .footer-inner {
   display: grid;
-  grid-template-columns: 1.6fr 0.85fr 0.85fr 1.1fr;
-  gap: 54px;
-  max-width: 1100px;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: 48px;
+  max-width: 1300px;
   margin: 0 auto;
-  padding-bottom: 44px;
-  border-bottom: 1px solid #1e293b;
+  padding-bottom: 40px;
+  border-bottom: 1px solid #1e3a5f;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .footer-logo {
   color: white;
+  font-size: 20px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.footer-logo span:last-child span {
-  color: #2f6df6;
+.footer-logo span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
-.footer-brand p,
-.footer-col p {
-  max-width: 270px;
-  line-height: 1.7;
+.footer-logo span:last-child span:first-child {
+  color: white;
+}
+
+.footer-logo span:last-child span:last-child {
+  color: #2563eb;
+}
+
+.footer-brand p {
+  max-width: 280px;
+  line-height: 1.6;
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+.footer-associates {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.footer-associates span {
+  color: white;
+  font-weight: 600;
 }
 
 .footer-col {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
 }
 
 .footer-col h4 {
-  margin: 0 0 14px;
-  color: #8da7d6;
-  font-size: 13px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.footer-col a {
-  color: #90a8cf;
-}
-
-.footer-col a:hover {
+  margin: 0;
   color: white;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.footer-col a,
+.footer-col-contact a {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.8;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.footer-col a:hover,
+.footer-col-contact a:hover {
+  color: white;
+}
+
+.footer-col a::before {
+  content: '›';
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.footer-col-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.footer-col-contact h4 {
+  margin: 0;
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.footer-col-contact p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.footer-col-contact a {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.8;
 }
 
 .footer-btn {
@@ -812,11 +894,28 @@ textarea:focus {
 }
 
 .footer-bottom {
-  max-width: 1100px;
+  max-width: 1300px;
   margin: 0 auto;
-  padding-top: 20px;
-  text-align: center;
-  font-size: 14px;
+  padding-top: 40px;
+}
+
+.footer-disclaimer {
+  background: rgba(30, 58, 95, 0.3);
+  border: 1px solid #1e3a5f;
+  border-radius: 8px;
+  padding: 24px;
+  margin-top: 24px;
+}
+
+.footer-disclaimer p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.footer-disclaimer strong {
+  color: white;
 }
 
 @media (max-width: 900px) {
@@ -1382,6 +1481,149 @@ textarea:focus {
   margin:0;
   color:#475569;
   line-height:1.6;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .page-hero,
+  .contact-layout,
+  .diagnosis-grid,
+  .option-grid,
+  .cards,
+  .reviews-grid,
+  .footer-inner,
+  .form,
+  .review-grid,
+  .why-boxes,
+  .pricing-cards,
+  .pricing-features {
+    grid-template-columns: 1fr;
+  }
+
+  .hero,
+  .page-hero,
+  .wizard-section,
+  .features,
+  .contact-layout,
+  .about-hero,
+  .contact-hero,
+  .pricing-section,
+  .pricing-hero {
+    padding: 54px 6%;
+  }
+
+  .page-hero,
+  .pricing-hero {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .section-heading {
+    margin-bottom: 22px;
+  }
+
+  .section-heading h2,
+  .page-hero h1,
+  .pricing-hero h1,
+  .about-content h1,
+  .contact-intro h1 {
+    font-size: clamp(30px, 6vw, 48px);
+  }
+
+  .footer-inner {
+    gap: 24px;
+    padding-bottom: 32px;
+  }
+
+  .footer-col,
+  .footer-col-contact,
+  .footer-brand,
+  .footer-associates {
+    width: 100%;
+  }
+
+  .footer-bottom {
+    padding-top: 28px;
+  }
+
+  .hero-actions,
+  .form,
+  .model-inline,
+  .review-grid,
+  .progress,
+  .option-grid,
+  .cards,
+  .why-boxes,
+  .pricing-features {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .header {
+    padding: 16px 5%;
+  }
+
+  .hero,
+  .page-hero,
+  .pricing-section,
+  .contact-layout,
+  .about-hero,
+  .contact-hero,
+  .pricing-hero {
+    padding: 48px 5%;
+  }
+
+  .hero h1,
+  .page-hero h1,
+  .pricing-hero h1,
+  .section-heading h2 {
+    font-size: clamp(26px, 10vw, 38px);
+  }
+
+  .hero-text,
+  .page-hero p,
+  .footer-brand p,
+  .why-box p,
+  .review-note,
+  .pricing-card-title p,
+  .pricing-feature-label,
+  .pricing-channel,
+  .footer-col-contact p,
+  .footer-col a,
+  .footer-col-contact a {
+    font-size: 14px;
+  }
+
+  .btn,
+  .hero-actions,
+  .footer-btn,
+  .pricing-btn {
+    width: 100%;
+  }
+
+  .nav {
+    width: 100%;
+  }
+
+  .footer-inner {
+    display: grid;
+    gap: 20px;
+  }
+
+  .footer-col,
+  .footer-col-contact,
+  .footer-brand {
+    align-items: flex-start;
+  }
+
+  .footer-disclaimer {
+    padding: 18px;
+  }
+
+  .footer-bottom p {
+    font-size: 13px;
+  }
 }
 
 /* BLUE */
