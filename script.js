@@ -62,6 +62,11 @@ function getCheckedText(value) {
   return value ? "Yes" : "No";
 }
 
+function getFieldValue(id) {
+  const field = document.getElementById(id);
+  return field ? field.value.trim() : "";
+}
+
 function renderReview() {
   const reviewGrid = document.getElementById("reviewGrid");
 
@@ -84,16 +89,20 @@ function renderReview() {
     ["Message", enquiry.message || "No extra message"]
   ];
 
-  reviewGrid.innerHTML = fields
-    .map(([label, value]) => {
-      return `
-        <div class="review-item">
-          <span>${label}</span>
-          <strong>${value}</strong>
-        </div>
-      `;
-    })
-    .join("");
+  reviewGrid.replaceChildren();
+
+  fields.forEach(([label, value]) => {
+    const item = document.createElement("div");
+    const labelNode = document.createElement("span");
+    const valueNode = document.createElement("strong");
+
+    item.className = "review-item";
+    labelNode.textContent = label;
+    valueNode.textContent = value;
+
+    item.append(labelNode, valueNode);
+    reviewGrid.append(item);
+  });
 }
 
 // ═══════════════════════════════════════════
@@ -288,6 +297,7 @@ if (nextStep2) {
     }
 
     setError("step2Error", "");
+    enquiry.model = modelNumber;
     showStep(3);
   });
 }
@@ -341,6 +351,8 @@ const submitLeadBtn = document.getElementById("submitLeadBtn");
 if (submitLeadBtn) {
 
   submitLeadBtn.addEventListener("click", () => {
+    submitLeadBtn.disabled = true;
+    submitLeadBtn.textContent = "Submitting...";
 
     const templateParams = {
 
@@ -362,6 +374,14 @@ if (submitLeadBtn) {
 
     };
 
+    if (!window.emailjs) {
+      console.warn("EmailJS is not available. Showing troubleshooting flow without sending lead email.");
+      submitLeadBtn.disabled = false;
+      submitLeadBtn.textContent = "Submit Enquiry";
+      showSolution();
+      return;
+    }
+
     emailjs.send(
       "service_x8r4jpj",
       "template_5iede4d",
@@ -380,7 +400,9 @@ if (submitLeadBtn) {
 
         console.log("FULL ERROR:", error);
 
-        alert(JSON.stringify(error));
+        submitLeadBtn.disabled = false;
+        submitLeadBtn.textContent = "Submit Enquiry";
+        alert("We could not submit the enquiry right now. Please try again or contact support by phone.");
 
       });
 
@@ -419,11 +441,12 @@ if (contactForm) {
     event.preventDefault();
 
     const contactLead = {
-      name: document.getElementById("contactName").value,
-      email: document.getElementById("contactEmail").value,
-      phone: document.getElementById("contactPhone").value,
-      subject: document.getElementById("contactSubject").value,
-      message: document.getElementById("contactMessage").value
+      name: getFieldValue("contactName"),
+      email: getFieldValue("contactEmail"),
+      country: getFieldValue("contactCountry"),
+      phone: getFieldValue("contactPhone"),
+      brand: getFieldValue("contactBrand"),
+      issue: getFieldValue("contactIssue")
     };
 
     console.log("Contact enquiry:", contactLead);
@@ -447,13 +470,17 @@ if (reviewForm) {
     const reviewStatus = document.getElementById("reviewStatus");
 
     const reviewCard = document.createElement("article");
-    reviewCard.className = "review-card";
-    reviewCard.innerHTML = `
-      <div class="stars">★★★★★</div>
-      <p>"${reviewText}"</p>
-      <strong>— ${reviewName}</strong>
-    `;
+    const stars = document.createElement("div");
+    const reviewCopy = document.createElement("p");
+    const reviewAuthor = document.createElement("strong");
 
+    reviewCard.className = "review-card";
+    stars.className = "stars";
+    stars.textContent = "★★★★★";
+    reviewCopy.textContent = `"${reviewText}"`;
+    reviewAuthor.textContent = `— ${reviewName}`;
+
+    reviewCard.append(stars, reviewCopy, reviewAuthor);
     reviewsGrid.prepend(reviewCard);
     reviewStatus.textContent = "Thank you! Your review has been added on this page.";
     reviewForm.reset();
